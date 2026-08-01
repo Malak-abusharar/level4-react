@@ -103,7 +103,7 @@ export default function SignUp() {
       <div>
         <Header />
         <main>
-          <p>Error: {error}</p>
+          <p>Error: {error.message}</p>
         </main>
         <Footer />
       </div>
