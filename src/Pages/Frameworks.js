@@ -31,7 +31,7 @@ export default function Framework() {
         return (
           <div>
             <Header/>
-          <main><p>Error: {error}</p></main>  
+          <main><p>Error: {error.message}</p></main>  
             <Footer/>
           
           </div>
