@@ -18,6 +18,8 @@ export default function Tasks() {
     setSubTask("")
   }
   const [user, loading, error] = useAuthState(auth);
+  console.log(user);
+  console.log(user.uid);
   let navigate = useNavigate();
   useEffect(() => {
     if (!user && !loading) {
@@ -87,7 +89,10 @@ export default function Tasks() {
                       <input  onChange={(eo) => {
                         setTitle(eo.target.value)
                       }}
-                      required placeholder="task" type="text" />
+                      required
+                      placeholder="task"
+                      value={title}
+                      type="text" />
                       <div className="sub-task">
                          <input onChange={(eo) => {
                           setSubTask(eo.target.value)
@@ -111,11 +116,13 @@ export default function Tasks() {
                         onClick={ async (eo) => {
                           eo.preventDefault();
                           console.log("waiting")
-                          const idTask = new Date() .getTime();
-                          await setDoc(doc(db, "Malak", `${idTask}`), {
+                          const idTask = new Date().getTime();
+                          await setDoc(doc(db, user.uid, `${idTask}`), {
                           title: idTask,
                           details: array,
                            });
+                           setArray([])
+                           setTitle("") 
                            console.log("done")
                         }}
                       >
