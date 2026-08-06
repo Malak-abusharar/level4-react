@@ -8,10 +8,13 @@ import Header from "../component/Header";
 import "./Tasks.css";
 import Model from "shared/Model";
 import { doc, setDoc } from "firebase/firestore";
+import ReactLoading from 'react-loading';
+
 export default function Tasks() {
   const [array, setArray] = useState([]);
   const [subTask, setSubTask] = useState("");
   const [title, setTitle] = useState("");
+   const [showLoading, setShowLoading] = useState(false);
   const addBTN = () => {
     array.push(subTask);
     console.log(array)
@@ -115,18 +118,21 @@ export default function Tasks() {
                       <button
                         onClick={ async (eo) => {
                           eo.preventDefault();
+                          setShowLoading(true);
                           console.log("waiting")
                           const idTask = new Date().getTime();
                           await setDoc(doc(db, user.uid, `${idTask}`), {
                           title: idTask,
                           details: array,
                            });
+                           setShowLoading(false);
                            setArray([])
                            setTitle("") 
+                           setShowModel(false);
                            console.log("done")
                         }}
                       >
-                        Submit
+                        {  showLoading?   <ReactLoading type={"spokes"} color={"white"} height={20} width={20} /> : "Submit"}
                       </button>
                   </div>
                   </Model>
