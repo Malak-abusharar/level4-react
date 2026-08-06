@@ -11,6 +11,7 @@ import { doc, setDoc } from "firebase/firestore";
 export default function Tasks() {
   const [array, setArray] = useState([]);
   const [subTask, setSubTask] = useState("");
+  const [title, setTitle] = useState("");
   const addBTN = () => {
     array.push(subTask);
     console.log(array)
@@ -83,7 +84,10 @@ export default function Tasks() {
                 {showModel && (
                   <Model closeModel={closeModel}>
                   <div className="task-model">
-                      <input required placeholder="task" type="text" />
+                      <input  onChange={(eo) => {
+                        setTitle(eo.target.value)
+                      }}
+                      required placeholder="task" type="text" />
                       <div className="sub-task">
                          <input onChange={(eo) => {
                           setSubTask(eo.target.value)
@@ -107,11 +111,10 @@ export default function Tasks() {
                         onClick={ async (eo) => {
                           eo.preventDefault();
                           console.log("waiting")
-                          await setDoc(doc(db, "Malak", "test123"), {
-                          userName: "Malak",
-                          age: 24,
-                          married: false,
-                          websites: ["react.dev", "react.com"]
+                          const idTask = new Date() .getTime();
+                          await setDoc(doc(db, "Malak", `${idTask}`), {
+                          title: idTask,
+                          details: array,
                            });
                            console.log("done")
                         }}
