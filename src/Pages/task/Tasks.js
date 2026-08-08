@@ -18,12 +18,16 @@ export default function Tasks() {
   const [showLMessage, setShowLMessage] = useState(false);
   const addBTN = (eo) => {
     eo.preventDefault();
+    if(!array.includes(subTask)){
     array.push(subTask);
+    }
     console.log(array)
     setSubTask("")
   }
   const closeModel = () => {
     setShowModel(false);
+    setTitle("");
+    setArray([]);
   };
   const titleInput = (eo) => {
     setTitle(eo.target.value);
@@ -39,6 +43,7 @@ export default function Tasks() {
       id: idTask,
       titleTask: title,
       details: array,
+      completed: false
     });
     setShowLoading(false);
     setArray([]);
