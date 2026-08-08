@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { useCollection } from "react-firebase-hooks/firestore";
 import { collection } from "firebase/firestore";
 import { db } from "../../firebase/Config";
+import Moment from "react-moment";
 export default function AllTaskSection({ user }) {
   const [value, loading, error] = useCollection(collection(db, user.uid));
   if (loading) {
@@ -40,7 +41,9 @@ export default function AllTaskSection({ user }) {
                      return false;
                     }}
                   )}
-                  <p className="time">a day ago</p>
+                  <p className="time">
+                    <Moment fromNow date={item.data().id} />
+                  </p>
                 </ul>
               </Link>
             </article>
