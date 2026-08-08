@@ -6,10 +6,9 @@ import { useAuthState } from "react-firebase-hooks/auth";
 import { auth, db } from "../../firebase/Config";
 import Header from "../../component/Header";
 import "./Tasks.css";
-import Model from "shared/Model";
 import { doc, setDoc } from "firebase/firestore";
-import ReactLoading from 'react-loading';
 import TaskModel from "./TaskModel";
+import AllTaskSection from "./AllTaskSection";
 export default function Tasks() {
   const [array, setArray] = useState([]);
   const [subTask, setSubTask] = useState("");
@@ -139,18 +138,7 @@ export default function Tasks() {
 
               <section className="tasks-wrapper">
                 {/* all tasks */}
-                <section className="flex all-task">
-                  <article dir="auto" className="one-task">
-                    <Link to="/edit-task">
-                      <h2>New Tasks</h2>
-                      <ul>
-                        <li>Sub task1</li>
-                        <li>Sub task2</li>
-                        <p className="time">a day ago</p>
-                      </ul>
-                    </Link>
-                  </article>
-                </section>
+              <AllTaskSection user={user}/>
               </section>
             </section>
           </main>
